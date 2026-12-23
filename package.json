@@ -1,6 +1,6 @@
 {
   "name": "@shyzus/mcp-scrapidou",
-  "version": "2.4.0",
+  "version": "2.4.1",
   "description": "Scrapidou - MCP server for web scraping and URL fetching",
   "type": "module",
   "main": "dist/index.js",
@@ -54,7 +54,7 @@
     "prepare": "npm run build"
   },
   "dependencies": {
-    "@modelcontextprotocol/sdk": "^1.27.1",
+    "@modelcontextprotocol/sdk": "^1.32.3",
     "@mozilla/readability": "^0.6.0",
     "cheerio": "^1.1.0",
     "jsdom": "^22.1.0",
