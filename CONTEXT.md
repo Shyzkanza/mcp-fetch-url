@@ -157,8 +157,8 @@ sans authentification, lisait des pages pour n'importe qui depuis l'IP du VPS. I
   restent ouverts ; `authorization` est admis en CORS.
 - ✅ **Production** - le serveur refuse de démarrer sans jeton, sauf `SCRAPIDOU_ALLOW_ANONYMOUS=true` ; un jeton de
   moins de 32 caractères est refusé.
-- ✅ **Déploiement** - `docker-compose.yml` lit `${SCRAPIDOU_TOKEN:?}`, fourni par le secret GitHub du même nom ; la
-  release s'arrête avant de toucher au service s'il manque, et le health check vérifie qu'un appel sans jeton reçoit 401.
+- ✅ **Déploiement** - `docker-compose.yml` lit `${SCRAPIDOU_TOKEN:?}`, fourni à la main quand on déploie ce
+  fichier ; la release ne change que l'image et garde le jeton en place, et le health check vérifie qu'un appel sans jeton reçoit 401.
 - ✅ **Fix client npm** - le paquet plantait au démarrage (« Server does not support tools ») et ses requêtes recevaient
   un 406 (en-tête `Accept`, réponse SSE) : il fonctionne et envoie le jeton de `SCRAPIDOU_TOKEN`.
 - ⚠️ **ChatGPT** - son authentification « None » n'envoie pas de jeton : il ne peut plus utiliser le serveur hébergé.
